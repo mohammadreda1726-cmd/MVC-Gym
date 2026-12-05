@@ -1,3 +1,5 @@
+using MVC___Session_1.CustomMiddlwares;
+
 namespace MVC___Session_1
 {
     public class Program
