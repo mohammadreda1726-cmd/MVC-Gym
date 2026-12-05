@@ -10,7 +10,6 @@ namespace MVC___Session_1.Context
         {
             optionsBuilder.UseSqlServer("Server = . ;Database = GymManagementSystem ; Trusted_Connection = true; TrustServerCertificate = true;");
         }
-
         protected override void OnModelCreating(ModelBuilder modelBuilder) // fluent API
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
