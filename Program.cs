@@ -1,4 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using MVC___Session_1.Context;
 using MVC___Session_1.CustomMiddlwares;
+using MVC___Session_1.Repositoriies;
+using MVC___Session_1.Repositoriies.Classes;
+using MVC___Session_1.Repositoriies.Interfaces;
 
 namespace MVC___Session_1
 {
@@ -9,7 +14,17 @@ namespace MVC___Session_1
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            // Service Registration
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>(); // Dependency Injection
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>(); // Dependency Injection
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+                //options.UseSqlServer(builder.Configuration.GetConnectionString("ConnectionStrings")["DefaultConnection"]);
+                //options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnection"]);
+            });
 
             var app = builder.Build();
 

@@ -6,9 +6,10 @@ namespace MVC___Session_1.Context
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+ 
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server = . ;Database = GymManagementSystem ; Trusted_Connection = true; TrustServerCertificate = true;");
+
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder) // fluent API
         {
